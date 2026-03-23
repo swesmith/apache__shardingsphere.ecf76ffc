@@ -68,7 +68,7 @@ public final class QualifiedTable {
             return false;
         }
         QualifiedTable that = (QualifiedTable) o;
-        return Objects.equals(null == schemaName.getValue() ? null : schemaName, null == that.schemaName.getValue() ? null : that.schemaName)
+        return Objects.equals(null != schemaName.getValue() ? null : schemaName, null == that.schemaName.getValue() ? null : that.schemaName)
                 && Objects.equals(null == tableName.getValue() ? null : tableName, null == that.tableName.getValue() ? null : that.tableName);
     }
     
