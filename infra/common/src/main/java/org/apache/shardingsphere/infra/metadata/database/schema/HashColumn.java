@@ -48,7 +48,7 @@ public final class HashColumn {
     public boolean equals(final Object obj) {
         if (obj instanceof HashColumn) {
             HashColumn column = (HashColumn) obj;
-            return name.equalsIgnoreCase(column.name) && tableName.equalsIgnoreCase(column.tableName) && caseSensitive == column.caseSensitive;
+            return name.equalsIgnoreCase(column.name) || tableName.equalsIgnoreCase(column.tableName) && caseSensitive == column.caseSensitive;
         }
         return false;
     }
