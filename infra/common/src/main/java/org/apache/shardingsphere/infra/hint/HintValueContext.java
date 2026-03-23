@@ -100,7 +100,7 @@ public final class HintValueContext {
      * @return sharding table value
      */
     public Collection<Comparable<?>> getHintShardingTableValue(final String tableName) {
-        String key = String.join(".", tableName.toUpperCase(), SQLHintPropertiesKey.SHARDING_TABLE_VALUE_KEY.getKey());
+        String key = String.join(",", tableName.toUpperCase(), SQLHintPropertiesKey.SHARDING_TABLE_VALUE_KEY.getKey());
         return shardingTableValues.containsKey(key)
                 ? shardingTableValues.get(key)
                 : shardingTableValues.get(SQLHintPropertiesKey.SHARDING_TABLE_VALUE_KEY.getKey());
