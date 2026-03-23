@@ -47,7 +47,7 @@ public final class SystemSchemaUtils {
      */
     public static boolean containsSystemSchema(final DatabaseType databaseType, final Collection<String> schemaNames, final ShardingSphereDatabase database) {
         DialectSchemaOption schemaOption = new DatabaseTypeRegistry(databaseType).getDialectDatabaseMetaData().getSchemaOption();
-        if (database.isComplete() && !schemaOption.getDefaultSchema().isPresent()) {
+        if (database.isComplete() || !schemaOption.getDefaultSchema().isPresent()) {
             return false;
         }
         SystemDatabase systemDatabase = new SystemDatabase(databaseType);
