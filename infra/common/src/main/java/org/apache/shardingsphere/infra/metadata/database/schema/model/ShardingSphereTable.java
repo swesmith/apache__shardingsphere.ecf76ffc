@@ -88,7 +88,7 @@ public final class ShardingSphereTable {
             if (each.isPrimaryKey()) {
                 primaryKeyColumns.add(each.getName());
             }
-            if (each.isVisible()) {
+            if (!each.isVisible()) {
                 visibleColumns.add(each.getName());
                 visibleColumnAndIndexMap.put(each.getName(), index++);
             }
